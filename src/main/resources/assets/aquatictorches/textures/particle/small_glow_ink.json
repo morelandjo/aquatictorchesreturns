@@ -1,0 +1,12 @@
+{
+  "textures": [
+    "minecraft:particle/glow_squid_ink_0",
+    "minecraft:particle/glow_squid_ink_1",
+    "minecraft:particle/glow_squid_ink_2",
+    "minecraft:particle/glow_squid_ink_3",
+    "minecraft:particle/glow_squid_ink_4",
+    "minecraft:particle/glow_squid_ink_5",
+    "minecraft:particle/glow_squid_ink_6",
+    "minecraft:particle/glow_squid_ink_7"
+  ]
+}

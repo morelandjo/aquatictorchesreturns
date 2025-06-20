@@ -1,0 +1,89 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "type": "java",
+      "request": "launch",
+      "name": "Client",
+      "presentation": {
+        "group": "Mod Development - aquatictorches",
+        "order": 0
+      },
+      "projectName": "aquatictorches",
+      "mainClass": "net.neoforged.devlaunch.Main",
+      "args": [
+        "@D:\\MinecraftMods\\Returns Mods\\aquatictorchesreturns\\build\\moddev\\clientRunProgramArgs.txt"
+      ],
+      "vmArgs": [
+        "@D:\\MinecraftMods\\Returns Mods\\aquatictorchesreturns\\build\\moddev\\clientRunVmArgs.txt",
+        "-Dfml.modFolders\u003daquatictorches%%D:\\MinecraftMods\\Returns Mods\\aquatictorchesreturns\\bin\\main"
+      ],
+      "cwd": "${workspaceFolder}\\run",
+      "console": "internalConsole",
+      "shortenCommandLine": "none"
+    },
+    {
+      "type": "java",
+      "request": "launch",
+      "name": "Data",
+      "presentation": {
+        "group": "Mod Development - aquatictorches",
+        "order": 1
+      },
+      "projectName": "aquatictorches",
+      "mainClass": "net.neoforged.devlaunch.Main",
+      "args": [
+        "@D:\\MinecraftMods\\Returns Mods\\aquatictorchesreturns\\build\\moddev\\dataRunProgramArgs.txt"
+      ],
+      "vmArgs": [
+        "@D:\\MinecraftMods\\Returns Mods\\aquatictorchesreturns\\build\\moddev\\dataRunVmArgs.txt",
+        "-Dfml.modFolders\u003daquatictorches%%D:\\MinecraftMods\\Returns Mods\\aquatictorchesreturns\\bin\\main"
+      ],
+      "cwd": "${workspaceFolder}\\run",
+      "console": "internalConsole",
+      "shortenCommandLine": "none"
+    },
+    {
+      "type": "java",
+      "request": "launch",
+      "name": "GameTestServer",
+      "presentation": {
+        "group": "Mod Development - aquatictorches",
+        "order": 2
+      },
+      "projectName": "aquatictorches",
+      "mainClass": "net.neoforged.devlaunch.Main",
+      "args": [
+        "@D:\\MinecraftMods\\Returns Mods\\aquatictorchesreturns\\build\\moddev\\gameTestServerRunProgramArgs.txt"
+      ],
+      "vmArgs": [
+        "@D:\\MinecraftMods\\Returns Mods\\aquatictorchesreturns\\build\\moddev\\gameTestServerRunVmArgs.txt",
+        "-Dfml.modFolders\u003daquatictorches%%D:\\MinecraftMods\\Returns Mods\\aquatictorchesreturns\\bin\\main"
+      ],
+      "cwd": "${workspaceFolder}\\run",
+      "console": "internalConsole",
+      "shortenCommandLine": "none"
+    },
+    {
+      "type": "java",
+      "request": "launch",
+      "name": "Server",
+      "presentation": {
+        "group": "Mod Development - aquatictorches",
+        "order": 3
+      },
+      "projectName": "aquatictorches",
+      "mainClass": "net.neoforged.devlaunch.Main",
+      "args": [
+        "@D:\\MinecraftMods\\Returns Mods\\aquatictorchesreturns\\build\\moddev\\serverRunProgramArgs.txt"
+      ],
+      "vmArgs": [
+        "@D:\\MinecraftMods\\Returns Mods\\aquatictorchesreturns\\build\\moddev\\serverRunVmArgs.txt",
+        "-Dfml.modFolders\u003daquatictorches%%D:\\MinecraftMods\\Returns Mods\\aquatictorchesreturns\\bin\\main"
+      ],
+      "cwd": "${workspaceFolder}\\run",
+      "console": "internalConsole",
+      "shortenCommandLine": "none"
+    }
+  ]
+}
