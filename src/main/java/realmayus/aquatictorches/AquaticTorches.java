@@ -6,6 +6,7 @@ import com.mojang.logging.LogUtils;
 import net.minecraft.core.Direction;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.core.registries.Registries;
+import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.CreativeModeTab.TabVisibility;
 import net.minecraft.world.item.CreativeModeTabs;
@@ -32,18 +33,25 @@ import realmayus.aquatictorches.particles.ModParticles;
 
 @Mod("aquatictorches")
 public class AquaticTorches {
-    private static final Logger LOGGER = LogUtils.getLogger();
-    public static final DeferredRegister.Blocks BLOCKS = DeferredRegister.createBlocks("aquatictorches");
+    private static final Logger LOGGER = LogUtils.getLogger();    public static final DeferredRegister.Blocks BLOCKS = DeferredRegister.createBlocks("aquatictorches");
     public static final DeferredRegister.Items ITEMS = DeferredRegister.createItems("aquatictorches");
+      public static final DeferredBlock<AquaticTorchBlock> AQUATIC_TORCH = BLOCKS.register("aquatic_torch", 
+        registryName -> new AquaticTorchBlock(ParticleTypes.FLAME, BlockBehaviour.Properties.ofFullCopy(Blocks.TORCH)
+            .setId(ResourceKey.create(Registries.BLOCK, registryName))
+            .lightLevel(state -> 15)));
     
-    public static final DeferredBlock<AquaticTorchBlock> AQUATIC_TORCH = BLOCKS.register("aquatic_torch", 
-        () -> new AquaticTorchBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.TORCH).lightLevel(state -> 15), ParticleTypes.FLAME));
     public static final DeferredBlock<AquaticWallTorchBlock> AQUATIC_WALL_TORCH = BLOCKS.register("aquatic_wall_torch", 
-        () -> new AquaticWallTorchBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.TORCH).lightLevel(state -> 15).lootFrom(AQUATIC_TORCH), ParticleTypes.FLAME));    public static final DeferredItem<StandingAndWallBlockItem> AQUATIC_TORCH_ITEM = ITEMS.register("aquatic_torch", 
-        () -> new StandingAndWallBlockItem(AQUATIC_TORCH.get(), AQUATIC_WALL_TORCH.get(), new Item.Properties(), Direction.DOWN));    public AquaticTorches(IEventBus modEventBus, ModContainer modContainer) {
+        registryName -> new AquaticWallTorchBlock(ParticleTypes.FLAME, BlockBehaviour.Properties.ofFullCopy(Blocks.TORCH)
+            .setId(ResourceKey.create(Registries.BLOCK, registryName))
+            .lightLevel(state -> 15)));    // Item will be registered in setup event to avoid circular dependency
+    public static DeferredItem<StandingAndWallBlockItem> AQUATIC_TORCH_ITEM;    public AquaticTorches(IEventBus modEventBus, ModContainer modContainer) {
         BLOCKS.register(modEventBus);
         ITEMS.register(modEventBus);
         ModParticles.PARTICLE_TYPES.register(modEventBus);
+          // Register item after blocks are set up to avoid circular dependency
+        AQUATIC_TORCH_ITEM = ITEMS.register("aquatic_torch", 
+            registryName -> new StandingAndWallBlockItem(AQUATIC_TORCH.get(), AQUATIC_WALL_TORCH.get(), Direction.DOWN, 
+                new Item.Properties().setId(ResourceKey.create(Registries.ITEM, registryName))));
         
         modEventBus.addListener(this::onCreativeModeTabBuildContents);
         modEventBus.addListener(this::onCommonSetup);
@@ -69,14 +77,17 @@ public class AquaticTorches {
     }
     
     // Separate class for Forge events that need to be on the Forge event bus
-    public static class ForgeEventHandler {
-        @SubscribeEvent
+    public static class ForgeEventHandler {        @SubscribeEvent
         public void onServerStarted(ServerStartedEvent event) {
             LOGGER.info("Server started - checking recipes:");
             RecipeManager recipeManager = event.getServer().getRecipeManager();
             ResourceLocation recipeId = ResourceLocation.fromNamespaceAndPath("aquatictorches", "aquatic_torch");
             
-            if (recipeManager.byKey(recipeId).isPresent()) {
+            // Check if recipe exists using getRecipes()
+            boolean recipeFound = recipeManager.getRecipes().stream()
+                .anyMatch(recipe -> recipe.id().equals(recipeId));
+            
+            if (recipeFound) {
                 LOGGER.info("Recipe found: {}", recipeId);
             } else {
                 LOGGER.error("Recipe NOT found: {}", recipeId);

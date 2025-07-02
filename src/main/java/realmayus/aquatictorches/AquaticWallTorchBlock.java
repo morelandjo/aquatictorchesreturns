@@ -1,5 +1,6 @@
 package realmayus.aquatictorches;
 
+
 import java.util.List;
 import java.util.Map;
 
@@ -10,9 +11,10 @@ import com.google.common.collect.Maps;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
-import net.minecraft.core.particles.ParticleOptions;
+import net.minecraft.core.particles.SimpleParticleType;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.util.RandomSource;
+
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.context.BlockPlaceContext;
 import net.minecraft.world.level.BlockGetter;
@@ -29,28 +31,25 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.block.state.properties.BooleanProperty;
-import net.minecraft.world.level.block.state.properties.DirectionProperty;
 import net.minecraft.world.level.block.state.properties.IntegerProperty;
+import net.minecraft.world.level.block.state.properties.Property;
 import net.minecraft.world.level.material.FluidState;
 import net.minecraft.world.level.material.Fluids;
-import net.minecraft.world.level.storage.loot.LootParams;
+
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.VoxelShape;
 import realmayus.aquatictorches.particles.ModParticles;
+import net.minecraft.world.level.storage.loot.LootParams;
 
 public class AquaticWallTorchBlock extends WallTorchBlock {
-    public static final DirectionProperty FACING = HorizontalDirectionalBlock.FACING;
+    public static final Property<Direction> FACING = HorizontalDirectionalBlock.FACING;
     public static final IntegerProperty FLOWING_WATER = IntegerProperty.create("water_level", 1, 8);
 
     private static final Map<Direction, VoxelShape> AABBS = Maps.newEnumMap(ImmutableMap.of(Direction.NORTH, Block.box(5.5D, 3.0D, 11.0D, 10.5D, 13.0D, 16.0D), Direction.SOUTH, Block.box(5.5D, 3.0D, 0.0D, 10.5D, 13.0D, 5.0D), Direction.WEST, Block.box(11.0D, 3.0D, 5.5D, 16.0D, 13.0D, 10.5D), Direction.EAST, Block.box(0.0D, 3.0D, 5.5D, 5.0D, 13.0D, 10.5D)));
 
-    public static final BooleanProperty WATERLOGGED = BlockStateProperties.WATERLOGGED;    public AquaticWallTorchBlock(Properties p_58123_, ParticleOptions p_58124_) {
-        super(ParticleTypes.FLAME, p_58123_);
+    public static final BooleanProperty WATERLOGGED = BlockStateProperties.WATERLOGGED;    public AquaticWallTorchBlock(SimpleParticleType particleType, Properties properties) {
+        super(particleType, properties);
         this.registerDefaultState(this.getStateDefinition().any().setValue(WATERLOGGED, false).setValue(FLOWING_WATER, 8).setValue(FACING, Direction.NORTH));
-    }
-
-    public String getDescriptionId() {
-        return this.asItem().getDescriptionId();
     }
 
     public VoxelShape getShape(BlockState p_58152_, BlockGetter p_58153_, BlockPos p_58154_, CollisionContext p_58155_) {
@@ -147,13 +146,9 @@ public class AquaticWallTorchBlock extends WallTorchBlock {
             level.addParticle(ModParticles.SMALL_GLOW_INK.get(),                particleX + random.nextGaussian() * 0.05D, 
                 particleY + random.nextGaussian() * 0.05D, 
                 particleZ + random.nextGaussian() * 0.05D, 
-                0.0D, 0.01D, 0.0D);
-        }
-    }
-
-    @Override
+                0.0D, 0.01D, 0.0D);        }
+    }    @Override
     public List<ItemStack> getDrops(BlockState state, LootParams.Builder params) {
         return List.of(new ItemStack(AquaticTorches.AQUATIC_TORCH_ITEM.get()));
     }
-
 }

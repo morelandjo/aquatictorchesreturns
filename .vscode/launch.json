@@ -12,13 +12,14 @@
       "projectName": "aquatictorches",
       "mainClass": "net.neoforged.devlaunch.Main",
       "args": [
-        "@D:\\MinecraftMods\\Returns Mods\\aquatictorchesreturns\\build\\moddev\\clientRunProgramArgs.txt"
+        "@D:\\MinecraftMods\\Returns Mods\\aquatictorchesreturns\\mod\\build\\moddev\\clientRunProgramArgs.txt"
       ],
       "vmArgs": [
-        "@D:\\MinecraftMods\\Returns Mods\\aquatictorchesreturns\\build\\moddev\\clientRunVmArgs.txt",
-        "-Dfml.modFolders\u003daquatictorches%%D:\\MinecraftMods\\Returns Mods\\aquatictorchesreturns\\bin\\main"
+        "@D:\\MinecraftMods\\Returns Mods\\aquatictorchesreturns\\mod\\build\\moddev\\clientRunVmArgs.txt",
+        "-Dfml.modFolders\u003daquatictorches%%D:\\MinecraftMods\\Returns Mods\\aquatictorchesreturns\\mod\\bin\\main"
       ],
       "cwd": "${workspaceFolder}\\run",
+      "env": {},
       "console": "internalConsole",
       "shortenCommandLine": "none"
     },
@@ -33,13 +34,14 @@
       "projectName": "aquatictorches",
       "mainClass": "net.neoforged.devlaunch.Main",
       "args": [
-        "@D:\\MinecraftMods\\Returns Mods\\aquatictorchesreturns\\build\\moddev\\dataRunProgramArgs.txt"
+        "@D:\\MinecraftMods\\Returns Mods\\aquatictorchesreturns\\mod\\build\\moddev\\dataRunProgramArgs.txt"
       ],
       "vmArgs": [
-        "@D:\\MinecraftMods\\Returns Mods\\aquatictorchesreturns\\build\\moddev\\dataRunVmArgs.txt",
-        "-Dfml.modFolders\u003daquatictorches%%D:\\MinecraftMods\\Returns Mods\\aquatictorchesreturns\\bin\\main"
+        "@D:\\MinecraftMods\\Returns Mods\\aquatictorchesreturns\\mod\\build\\moddev\\dataRunVmArgs.txt",
+        "-Dfml.modFolders\u003daquatictorches%%D:\\MinecraftMods\\Returns Mods\\aquatictorchesreturns\\mod\\bin\\main"
       ],
       "cwd": "${workspaceFolder}\\run",
+      "env": {},
       "console": "internalConsole",
       "shortenCommandLine": "none"
     },
@@ -54,13 +56,14 @@
       "projectName": "aquatictorches",
       "mainClass": "net.neoforged.devlaunch.Main",
       "args": [
-        "@D:\\MinecraftMods\\Returns Mods\\aquatictorchesreturns\\build\\moddev\\gameTestServerRunProgramArgs.txt"
+        "@D:\\MinecraftMods\\Returns Mods\\aquatictorchesreturns\\mod\\build\\moddev\\gameTestServerRunProgramArgs.txt"
       ],
       "vmArgs": [
-        "@D:\\MinecraftMods\\Returns Mods\\aquatictorchesreturns\\build\\moddev\\gameTestServerRunVmArgs.txt",
-        "-Dfml.modFolders\u003daquatictorches%%D:\\MinecraftMods\\Returns Mods\\aquatictorchesreturns\\bin\\main"
+        "@D:\\MinecraftMods\\Returns Mods\\aquatictorchesreturns\\mod\\build\\moddev\\gameTestServerRunVmArgs.txt",
+        "-Dfml.modFolders\u003daquatictorches%%D:\\MinecraftMods\\Returns Mods\\aquatictorchesreturns\\mod\\bin\\main"
       ],
       "cwd": "${workspaceFolder}\\run",
+      "env": {},
       "console": "internalConsole",
       "shortenCommandLine": "none"
     },
@@ -75,13 +78,14 @@
       "projectName": "aquatictorches",
       "mainClass": "net.neoforged.devlaunch.Main",
       "args": [
-        "@D:\\MinecraftMods\\Returns Mods\\aquatictorchesreturns\\build\\moddev\\serverRunProgramArgs.txt"
+        "@D:\\MinecraftMods\\Returns Mods\\aquatictorchesreturns\\mod\\build\\moddev\\serverRunProgramArgs.txt"
       ],
       "vmArgs": [
-        "@D:\\MinecraftMods\\Returns Mods\\aquatictorchesreturns\\build\\moddev\\serverRunVmArgs.txt",
-        "-Dfml.modFolders\u003daquatictorches%%D:\\MinecraftMods\\Returns Mods\\aquatictorchesreturns\\bin\\main"
+        "@D:\\MinecraftMods\\Returns Mods\\aquatictorchesreturns\\mod\\build\\moddev\\serverRunVmArgs.txt",
+        "-Dfml.modFolders\u003daquatictorches%%D:\\MinecraftMods\\Returns Mods\\aquatictorchesreturns\\mod\\bin\\main"
       ],
       "cwd": "${workspaceFolder}\\run",
+      "env": {},
       "console": "internalConsole",
       "shortenCommandLine": "none"
     }

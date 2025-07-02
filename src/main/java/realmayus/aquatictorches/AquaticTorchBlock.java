@@ -1,13 +1,16 @@
 package realmayus.aquatictorches;
 
+
 import java.util.List;
+
 import javax.annotation.Nullable;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
-import net.minecraft.core.particles.ParticleOptions;
+import net.minecraft.core.particles.SimpleParticleType;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.util.RandomSource;
+
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.context.BlockPlaceContext;
 import net.minecraft.world.level.Level;
@@ -24,15 +27,14 @@ import net.minecraft.world.level.block.state.properties.IntegerProperty;
 import net.minecraft.world.level.material.FluidState;
 import net.minecraft.world.level.material.Fluids;
 import net.minecraft.world.level.storage.loot.LootParams;
+
 import realmayus.aquatictorches.particles.ModParticles;
 
 public class AquaticTorchBlock extends TorchBlock implements SimpleWaterloggedBlock {
     public static final BooleanProperty WATERLOGGED = BlockStateProperties.WATERLOGGED;
-    public static final IntegerProperty FLOWING_WATER = IntegerProperty.create("water_level", 1, 8);
-
-    public AquaticTorchBlock(Properties properties, ParticleOptions particleOptions) {
-        super(ParticleTypes.FLAME, properties);
-        this.registerDefaultState(this.getStateDefinition().any().setValue(WATERLOGGED, false));
+    public static final IntegerProperty FLOWING_WATER = IntegerProperty.create("water_level", 1, 8);    public AquaticTorchBlock(SimpleParticleType particleType, Properties properties) {
+        super(particleType, properties);
+        this.registerDefaultState(this.stateDefinition.any().setValue(WATERLOGGED, false).setValue(FLOWING_WATER, 8));
     }
 
     @Nullable
@@ -53,8 +55,7 @@ public class AquaticTorchBlock extends TorchBlock implements SimpleWaterloggedBl
         } else {
             return thisState;
         }
-    }
-    protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> stateBuilder) {
+    }    protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> stateBuilder) {
         stateBuilder.add(WATERLOGGED).add(FLOWING_WATER);
     }
 
@@ -86,8 +87,7 @@ public class AquaticTorchBlock extends TorchBlock implements SimpleWaterloggedBl
                 d0 + random.nextGaussian() * 0.05D, 
                 d1 + random.nextGaussian() * 0.05D, 
                 d2 + random.nextGaussian() * 0.05D, 
-                0.0D, 0.01D, 0.0D);
-        }
+                0.0D, 0.01D, 0.0D);        }
     }    @Override
     public List<ItemStack> getDrops(BlockState state, LootParams.Builder params) {
         return List.of(new ItemStack(AquaticTorches.AQUATIC_TORCH_ITEM.get()));
