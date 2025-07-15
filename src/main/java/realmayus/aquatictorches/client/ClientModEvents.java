@@ -12,7 +12,7 @@ import net.neoforged.neoforge.client.event.RegisterParticleProvidersEvent;
 import realmayus.aquatictorches.particles.ModParticles;
 import realmayus.aquatictorches.particles.SmallGlowInkParticle;
 
-@EventBusSubscriber(modid = "aquatictorches", bus = EventBusSubscriber.Bus.MOD, value = Dist.CLIENT)
+@EventBusSubscriber(modid = "aquatictorches", value = Dist.CLIENT)
 public class ClientModEvents {
     
     @SubscribeEvent
