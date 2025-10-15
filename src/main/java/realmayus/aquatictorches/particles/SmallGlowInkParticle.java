@@ -3,15 +3,18 @@ package realmayus.aquatictorches.particles;
 import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.client.particle.Particle;
 import net.minecraft.client.particle.ParticleProvider;
-import net.minecraft.client.particle.TextureSheetParticle;
+import net.minecraft.client.particle.SingleQuadParticle;
 import net.minecraft.client.particle.SpriteSet;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.SimpleParticleType;
+import net.minecraft.util.RandomSource;
 
-public class SmallGlowInkParticle extends TextureSheetParticle {
-    
-    protected SmallGlowInkParticle(ClientLevel level, double x, double y, double z, double xSpeed, double ySpeed, double zSpeed) {
-        super(level, x, y, z, xSpeed, ySpeed, zSpeed);
+public class SmallGlowInkParticle extends SingleQuadParticle {
+    private final SpriteSet sprites;
+
+    protected SmallGlowInkParticle(ClientLevel level, double x, double y, double z, double xSpeed, double ySpeed, double zSpeed, SpriteSet sprites, RandomSource random) {
+        super(level, x, y, z, sprites.first());
+        this.sprites = sprites;
         this.friction = 0.96F;
         this.speedUpWhenYMotionIsBlocked = true;
         this.xd *= 0.1D;
@@ -20,21 +23,22 @@ public class SmallGlowInkParticle extends TextureSheetParticle {
         this.xd += xSpeed;
         this.yd += ySpeed;
         this.zd += zSpeed;
-        
+
         // Make it smaller than the original glow squid ink
-        this.quadSize = 0.1F * (this.random.nextFloat() * 0.5F + 0.5F);
-        
+        this.quadSize = 0.1F * (random.nextFloat() * 0.5F + 0.5F);
+
         this.lifetime = (int)(64.0D / (Math.random() * 0.8D + 0.2D));
-        
-        if (this.random.nextBoolean()) {
-            this.setColor(0.29F + this.random.nextFloat() * 0.2F, 0.5F + this.random.nextFloat() * 0.3F, 0.6F + this.random.nextFloat() * 0.2F);
+
+        if (random.nextBoolean()) {
+            this.setColor(0.29F + random.nextFloat() * 0.2F, 0.5F + random.nextFloat() * 0.3F, 0.6F + random.nextFloat() * 0.2F);
         } else {
-            this.setColor(0.4F + this.random.nextFloat() * 0.3F, 0.6F + this.random.nextFloat() * 0.2F, 0.8F + this.random.nextFloat() * 0.2F);
+            this.setColor(0.4F + random.nextFloat() * 0.3F, 0.6F + random.nextFloat() * 0.2F, 0.8F + random.nextFloat() * 0.2F);
         }
     }
 
     public void tick() {
         super.tick();
+        this.setSpriteFromAge(this.sprites);
         if (!this.removed) {
             if (this.age > this.lifetime / 2) {
                 this.setAlpha(1.0F - ((float)this.age - (float)(this.lifetime / 2)) / (float)this.lifetime);
@@ -46,12 +50,12 @@ public class SmallGlowInkParticle extends TextureSheetParticle {
             }
         }
     }
-    
+
     @Override
-    public net.minecraft.client.particle.ParticleRenderType getRenderType() {
-        return net.minecraft.client.particle.ParticleRenderType.PARTICLE_SHEET_TRANSLUCENT;
+    public SingleQuadParticle.Layer getLayer() {
+        return SingleQuadParticle.Layer.TRANSLUCENT;
     }
-    
+
     public static class Provider implements ParticleProvider<SimpleParticleType> {
         private final SpriteSet sprites;
 
@@ -59,10 +63,8 @@ public class SmallGlowInkParticle extends TextureSheetParticle {
             this.sprites = spriteSet;
         }
 
-        public Particle createParticle(SimpleParticleType particleType, ClientLevel level, double x, double y, double z, double xSpeed, double ySpeed, double zSpeed) {
-            SmallGlowInkParticle particle = new SmallGlowInkParticle(level, x, y, z, xSpeed, ySpeed, zSpeed);
-            particle.pickSprite(this.sprites);
-            return particle;
+        public Particle createParticle(SimpleParticleType particleType, ClientLevel level, double x, double y, double z, double xSpeed, double ySpeed, double zSpeed, RandomSource random) {
+            return new SmallGlowInkParticle(level, x, y, z, xSpeed, ySpeed, zSpeed, this.sprites, random);
         }
     }
 }
