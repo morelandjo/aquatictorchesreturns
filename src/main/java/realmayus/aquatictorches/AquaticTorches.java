@@ -7,7 +7,7 @@ import net.minecraft.core.Direction;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceKey;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.world.item.CreativeModeTab.TabVisibility;
 import net.minecraft.world.item.CreativeModeTabs;
 import net.minecraft.world.item.Item;
@@ -81,7 +81,7 @@ public class AquaticTorches {
         public void onServerStarted(ServerStartedEvent event) {
             LOGGER.info("Server started - checking recipes:");
             RecipeManager recipeManager = event.getServer().getRecipeManager();
-            ResourceLocation recipeId = ResourceLocation.fromNamespaceAndPath("aquatictorches", "aquatic_torch");
+            Identifier recipeId = Identifier.fromNamespaceAndPath("aquatictorches", "aquatic_torch");
             
             // Check if recipe exists using getRecipes()
             boolean recipeFound = recipeManager.getRecipes().stream()

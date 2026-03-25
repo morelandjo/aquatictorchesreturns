@@ -2,7 +2,12 @@
   "permissions": {
     "allow": [
       "WebFetch(domain:github.com)",
-      "WebFetch(domain:docs.neoforged.net)"
+      "WebFetch(domain:docs.neoforged.net)",
+      "WebFetch(domain:projects.neoforged.net)",
+      "WebFetch(domain:maven.neoforged.net)",
+      "WebFetch(domain:services.gradle.org)",
+      "WebFetch(domain:minecraft.wiki)",
+      "Bash(\"D:/Program Files/Java/jdk-25.0.2/bin/javap\" -classpath \"D:/MinecraftMods/ReturnsMods/aquatictorchesreturns/mod/build/moddev/artifacts/minecraft-patched-26.1.0.1-beta.jar\" net.minecraft.resources.Identifier)"
     ],
     "deny": []
   }
